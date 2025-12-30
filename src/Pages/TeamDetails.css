@@ -4,37 +4,42 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
 }
 
 a {
   text-decoration: none;
 }
 
+/* Top Section */
 .top {
   display: flex;
-  gap: 40px;
+  gap: 30px;
   align-items: flex-start;
-  padding: 30px 0;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 30px;
   margin-bottom: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   flex-wrap: wrap;
+  border-left: 4px solid #e90052;
 }
 
 .card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  min-width: 150px;
+  gap: 15px;
+  min-width: 140px;
 }
 
 .card img {
-  width: 120px;
-  height: 120px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
@@ -45,34 +50,39 @@ a {
 
 .overView h2 {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 12px;
-  color: #ffffff;
+  color: #37003c;
 }
 
 .overView h4 {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  color: #666;
   margin: 8px 0;
-  font-weight: 400;
+  font-weight: 500;
 }
 
+/* Content Section */
 .content {
   width: 100%;
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .tabs {
-  margin: 20px 0;
+  margin: 0;
 }
 
 .tabs__list {
   display: flex;
-  gap: 12px;
+  gap: 0;
   align-items: center;
   list-style: none;
   padding: 0;
-  margin: 0;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  margin: 0 0 25px 0;
+  border-bottom: 2px solid #e0e0e0;
   overflow-x: auto;
 }
 
@@ -80,32 +90,32 @@ a {
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 14px 16px;
+  padding: 15px 20px;
   font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
+  color: #666;
   position: relative;
   transition: all 0.3s ease;
   white-space: nowrap;
 }
 
 .tabs__btn:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: #37003c;
 }
 
 .tabs__btn--active {
-  color: #ffffff;
+  color: #37003c;
 }
 
 .tabs__btn--active::after {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 20px;
+  right: 20px;
   bottom: -2px;
   height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+  background: #e90052;
+  border-radius: 2px 2px 0 0;
 }
 
 .showUP {
@@ -125,13 +135,15 @@ a {
 }
 
 ul li::marker {
-  color: #3b82f6;
+  color: #e90052;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .top {
     gap: 20px;
     flex-direction: column;
+    padding: 20px;
   }
 
   .overView h2 {
@@ -139,11 +151,16 @@ ul li::marker {
   }
 
   .tabs__list {
-    gap: 8px;
+    gap: 0;
+    margin-bottom: 20px;
   }
 
   .tabs__btn {
-    padding: 10px 12px;
+    padding: 12px 15px;
     font-size: 13px;
+  }
+
+  .content {
+    padding: 20px;
   }
 }

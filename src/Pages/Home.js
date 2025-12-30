@@ -10,7 +10,6 @@ export default function Home() {
 
   useEffect(() => {
     setLoading(true);
-    // Fetch teams
     Promise.all([
       fetch("/v4/competitions/PL/teams", {
         headers: { "X-Auth-Token": API_KEY }
@@ -22,11 +21,7 @@ export default function Home() {
     ])
       .then(([teamsData, matchesData]) => {
         setTeams(teamsData.teams || []);
-        
-        // Get next matchday matches
-        const nextMatches = matchesData.matches
-          ? matchesData.matches.slice(0, 10)
-          : [];
+        const nextMatches = matchesData.matches ? matchesData.matches.slice(0, 10) : [];
         setMatches(nextMatches);
       })
       .catch(error => console.error("Error fetching data:", error))
@@ -50,7 +45,7 @@ export default function Home() {
       <header className="header">
         <div className="header-content">
           <h1 className="logo">⚽ Premier League</h1>
-          <p className="subtitle">Live standings and fixtures</p>
+          <p className="subtitle">Live matches and teams</p>
         </div>
       </header>
 
@@ -58,36 +53,26 @@ export default function Home() {
       <main className="main-content">
         {/* Next Matchday Section */}
         <section className="section">
-          <div className="section-header">
-            <h2>Next Matchday</h2>
-          </div>
+          <h2 className="section-title">Upcoming Matches</h2>
 
           {loading ? (
             <div className="loading">Loading matches...</div>
           ) : matches.length > 0 ? (
-            <div className="matches-grid">
+            <div className="matches-list">
               {matches.map((match, idx) => (
-                <div key={idx} className="match-card">
-                  <div className="match-date">
-                    {formatDate(match.utcDate)}
+                <div key={idx} className="match-item">
+                  <div className="match-date-time">
+                    <div className="match-date">{formatDate(match.utcDate)}</div>
                   </div>
-                  <div className="match-content">
-                    <div className="team home-team">
-                      <img 
-                        src={match.homeTeam?.crest} 
-                        alt={match.homeTeam?.name}
-                        className="team-logo"
-                      />
-                      <span className="team-name">{match.homeTeam?.tinyName || match.homeTeam?.shortName}</span>
+                  <div className="match-teams">
+                    <div className="team-info home">
+                      <img src={match.homeTeam?.crest} alt={match.homeTeam?.name} className="team-logo-small" />
+                      <span className="team-name-short">{match.homeTeam?.tinyName || match.homeTeam?.shortName}</span>
                     </div>
-                    <div className="vs">VS</div>
-                    <div className="team away-team">
-                      <span className="team-name">{match.awayTeam?.tinyName || match.awayTeam?.shortName}</span>
-                      <img 
-                        src={match.awayTeam?.crest} 
-                        alt={match.awayTeam?.name}
-                        className="team-logo"
-                      />
+                    <div className="match-vs">VS</div>
+                    <div className="team-info away">
+                      <span className="team-name-short">{match.awayTeam?.tinyName || match.awayTeam?.shortName}</span>
+                      <img src={match.awayTeam?.crest} alt={match.awayTeam?.name} className="team-logo-small" />
                     </div>
                   </div>
                 </div>
@@ -100,23 +85,21 @@ export default function Home() {
 
         {/* Teams Section */}
         <section className="section">
-          <div className="section-header">
-            <h2>All Teams</h2>
-          </div>
+          <h2 className="section-title">All Teams</h2>
 
           {loading ? (
             <div className="loading">Loading teams...</div>
           ) : (
-            <div className="teams-grid">
+            <div className="teams-container">
               {teams.map((team) => (
-                <Link key={team.id} to={`/teams/${team.id}`} className="team-card-link">
-                  <div className="team-card">
-                    <div className="team-badge">
-                      <img src={team.crest} alt={team.name} />
+                <Link key={team.id} to={`/teams/${team.id}`} className="team-link">
+                  <div className="team-item">
+                    <img src={team.crest} alt={team.name} className="team-logo" />
+                    <div className="team-details">
+                      <h3>{team.shortName}</h3>
+                      <p>{team.name}</p>
                     </div>
-                    <h3 className="team-card-name">{team.shortName}</h3>
-                    <p className="team-card-full">{team.name}</p>
-                    <div className="card-arrow">→</div>
+                    <span className="team-arrow">›</span>
                   </div>
                 </Link>
               ))}
