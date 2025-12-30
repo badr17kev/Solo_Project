@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;600;800&display=swap');
+
+:root {
+  --bg-dark: #050314;
+  --bg-card: rgba(12, 9, 37, 0.96);
+  --bg-card-hover: rgba(21, 16, 70, 0.98);
+  --accent: #ff005c;
+  --accent-soft: #ff8ba7;
+  --text-main: #f9f9ff;
+  --text-muted: #c3c3dd;
+  --radius-card: 1.4rem;
+}
+
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* PAGE BACKGROUND
+   Replace `url("HomePage.png")` with your image path.
+*/
+/*body {
+  min-height: 100vh;
+  font-size: 1rem;
+  font-family: 'Merriweather Sans', sans-serif;
+  color: var(--text-main);
+
+  
+  background-blend-mode: multiply;
+  background:
+  radial-gradient(circle at 0% 0%, #7c1cff 0, #240046 50%, #050314 100%) fixed,
+  url("https://wallpapers.com/images/hd/premier-league-background-3f414ro7305e194l.jpg") center/cover no-repeat fixed;
+
+
+  padding: 3rem min(5vw, 4rem);
+}*/
+body {
+  min-height: 100vh;
+  font-size: 1rem;
+  font-family: 'Merriweather Sans', sans-serif;
+  color: var(--text-main);
+
+  background:
+    radial-gradient(circle at 0% 0%, #4c1aff 0, #050314 55%) fixed,
+    url("https://wallpapers.com/images/hd/premier-league-background-3f414ro7305e194l.jpg") center/cover no-repeat fixed;
+  background-blend-mode: multiply;
+
+  padding: 3rem min(5vw, 4rem);
+}
+
+/* TITLE */
+h2 {
+  text-align: left;
+  font-size: clamp(2.4rem, 3vw + 1.4rem, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 3rem;
+}
+
+/* TEAMS GRID */
+.teams {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.4rem;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  color: var(--text-main);
+  text-align: center;
+
+  padding: 2.3rem 1.6rem 2rem;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Glow in the corner */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: radial-gradient(circle at 0 0, rgba(255, 0, 92, 0.35), transparent 55%);
+  opacity: 0;
+  transform: translate3d(-20%, -20%, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Hover state */
+.card:hover {
+  transform: translateY(-10px);
+  background: var(--bg-card-hover);
+  border-color: var(--accent-soft);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.85);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card img {
+  height: 180px;
+  margin-bottom: 1.2rem;
+  transition: transform 0.25s ease;
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+  color: var(--text-main);
+}
+
+/* Optional subtitle / extra text under team name */
+.card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  body {
+    padding: 2rem 1.2rem;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+}
+
+
+
+
