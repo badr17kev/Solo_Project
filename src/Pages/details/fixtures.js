@@ -13,7 +13,13 @@ export default function Fixtures({id}){
             }
             })
             .then(res=>res.json())
-            .then(data=>setMatches(data.matches || []))
+            .then(data=>{
+                setMatches(data?.matches || []);
+            })
+            .catch(err => {
+                console.error("Error loading fixtures:", err);
+                setMatches([]);
+            })
             .finally(() => setLoading(false))
     },[id])
 
