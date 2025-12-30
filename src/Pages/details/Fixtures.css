@@ -1,0 +1,111 @@
+.fixtures-container {
+  width: 100%;
+}
+
+.fixtures-container h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #37003c;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e90052;
+  display: inline-block;
+}
+
+.fixtures-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fixture-row {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.fixture-row:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border-color: #e90052;
+}
+
+.fixture-date {
+  font-size: 12px;
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 140px;
+}
+
+.fixture-teams {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.team.away {
+  flex-direction: column-reverse;
+}
+
+.team img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.team-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #37003c;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.vs {
+  font-size: 11px;
+  color: #999;
+  font-weight: 700;
+  min-width: 30px;
+  text-align: center;
+}
+
+.loading-text,
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .fixture-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .fixture-date {
+    width: 100%;
+  }
+
+  .fixture-teams {
+    width: 100%;
+  }
+}

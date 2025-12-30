@@ -1,11 +1,15 @@
+.team-details-container {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
 .container {
   display: flex;
   flex-direction: column;
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  background: #f5f5f5;
-  min-height: 100vh;
 }
 
 a {
@@ -37,6 +41,13 @@ a {
   min-width: 140px;
 }
 
+.card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #37003c;
+  margin: 0;
+}
+
 .card img {
   width: 100px;
   height: 100px;
@@ -51,15 +62,44 @@ a {
 .overView h2 {
   font-size: 28px;
   font-weight: 800;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
   color: #37003c;
 }
 
-.overView h4 {
-  font-size: 13px;
-  color: #666;
-  margin: 8px 0;
-  font-weight: 500;
+.team-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-item .label {
+  font-size: 11px;
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item .value {
+  font-size: 15px;
+  color: #37003c;
+  font-weight: 600;
+}
+
+.info-item a {
+  color: #e90052;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.info-item a:hover {
+  text-decoration: underline;
 }
 
 /* Content Section */
@@ -123,6 +163,53 @@ a {
   animation: fadeIn 0.3s ease;
 }
 
+.overview-content {
+  width: 100%;
+}
+
+.overview-section {
+  margin-bottom: 30px;
+}
+
+.overview-section h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #37003c;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e90052;
+  display: inline-block;
+}
+
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #37003c;
+  font-weight: 500;
+  text-align: right;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -150,6 +237,10 @@ ul li::marker {
     font-size: 22px;
   }
 
+  .team-info-grid {
+    grid-template-columns: 1fr;
+  }
+
   .tabs__list {
     gap: 0;
     margin-bottom: 20px;
@@ -162,5 +253,15 @@ ul li::marker {
 
   .content {
     padding: 20px;
+  }
+
+  .info-list {
+    grid-template-columns: 1fr;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
