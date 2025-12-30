@@ -5,10 +5,10 @@
 .fixtures-container h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #37003c;
+  color: #e0f2f1;
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #e90052;
+  border-bottom: 2px solid #00e5ff;
   display: inline-block;
 }
 
@@ -19,8 +19,8 @@
 }
 
 .fixture-row {
-  background: white;
-  border: 1px solid #e0e0e0;
+  background: #263238;
+  border: 1px solid #37474f;
   border-radius: 8px;
   padding: 15px;
   display: flex;
@@ -28,17 +28,18 @@
   align-items: center;
   gap: 15px;
   transition: all 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .fixture-row:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  border-color: #e90052;
+  background: #2c3e50;
+  border-color: #00e5ff;
+  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.2);
 }
 
 .fixture-date {
   font-size: 12px;
-  color: #999;
+  color: #90a4ae;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -74,14 +75,14 @@
 .team-name {
   font-size: 13px;
   font-weight: 600;
-  color: #37003c;
+  color: #e0f2f1;
   text-align: center;
   line-height: 1.2;
 }
 
 .vs {
   font-size: 11px;
-  color: #999;
+  color: #90a4ae;
   font-weight: 700;
   min-width: 30px;
   text-align: center;
@@ -91,7 +92,7 @@
 .no-data {
   text-align: center;
   padding: 40px 20px;
-  color: #999;
+  color: #90a4ae;
   font-size: 14px;
 }
 

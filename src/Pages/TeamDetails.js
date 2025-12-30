@@ -110,7 +110,7 @@ export default function TeamDetails(){
                             
                             {activeTab === "squad" && <Squad squad={squad}/>}
                             {activeTab === "fixtures" && <Fixtures id={id}/>}
-                            {activeTab === "stats" && <Stats team={details}/>}
+                            {activeTab === "stats" && <Stats team={details} squad={squad}/>}
                         </div>
                     </div>
             </div>
