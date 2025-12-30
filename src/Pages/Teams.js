@@ -27,7 +27,7 @@ export default function Teams(){
 
                 {
                     teams.map(team=>(
-                        <Link to={`/teams/${team.id}`}>
+                        <Link key={team.id} to={`/teams/${team.id}`}>
                                 <div className="card">
                             
                                     <img src={team.crest}  alt={team.name}/>
