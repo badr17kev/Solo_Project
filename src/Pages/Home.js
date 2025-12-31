@@ -6,16 +6,25 @@ export default function Home() {
   const [teams, setTeams] = useState([]);
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedLeague, setSelectedLeague] = useState("PL");
   const API_KEY = "77b7ceba98ba4b5f88fe99e7356ed6cd";
+
+  const leagues = [
+    { code: "PL", name: "Premier League", country: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+    { code: "LA_LIGA", name: "La Liga", country: "Spain", flag: "🇪🇸" },
+    { code: "BL1", name: "Bundesliga", country: "Germany", flag: "🇩🇪" },
+    { code: "SA", name: "Serie A", country: "Italy", flag: "🇮🇹" },
+    { code: "FL1", name: "Ligue 1", country: "France", flag: "🇫🇷" }
+  ];
 
   useEffect(() => {
     setLoading(true);
     Promise.all([
-      fetch("/v4/competitions/PL/teams", {
+      fetch(`/v4/competitions/${selectedLeague}/teams`, {
         headers: { "X-Auth-Token": API_KEY }
       }).then(res => res.json()),
       
-      fetch("/v4/competitions/PL/matches?status=SCHEDULED", {
+      fetch(`/v4/competitions/${selectedLeague}/matches?status=SCHEDULED`, {
         headers: { "X-Auth-Token": API_KEY }
       }).then(res => res.json())
     ])
@@ -26,7 +35,9 @@ export default function Home() {
       })
       .catch(error => console.error("Error fetching data:", error))
       .finally(() => setLoading(false));
-  }, []);
+  }, [selectedLeague]);
+
+  const currentLeague = leagues.find(l => l.code === selectedLeague);
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -66,8 +77,22 @@ export default function Home() {
       {/* Header */}
       <header className="header">
         <div className="header-content">
-          <h1 className="logo">⚽ Premier League</h1>
-          <p className="subtitle">Live matches and teams</p>
+          <h1 className="logo">⚽ Football Leagues</h1>
+          <p className="subtitle">Europe's Top 5 Leagues</p>
+          
+          {/* League Selector */}
+          <div className="league-selector">
+            {leagues.map(league => (
+              <button
+                key={league.code}
+                className={`league-btn ${selectedLeague === league.code ? 'active' : ''}`}
+                onClick={() => setSelectedLeague(league.code)}
+              >
+                <span className="league-flag">{league.flag}</span>
+                <span className="league-name">{league.name}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -75,7 +100,7 @@ export default function Home() {
       <main className="main-content">
         {/* Next Matchday Section */}
         <section className="section">
-          <h2 className="section-title">Upcoming Matches</h2>
+          <h2 className="section-title">{currentLeague?.flag} {currentLeague?.name} - Upcoming Matches</h2>
 
           {loading ? (
             <div className="loading">Loading matches...</div>
@@ -107,7 +132,7 @@ export default function Home() {
 
         {/* Teams Section */}
         <section className="section">
-          <h2 className="section-title">All Teams</h2>
+          <h2 className="section-title">{currentLeague?.flag} {currentLeague?.name} - All Teams</h2>
 
           {loading ? (
             <div className="loading">Loading teams...</div>

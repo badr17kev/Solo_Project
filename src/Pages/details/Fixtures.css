@@ -12,6 +12,39 @@
   display: inline-block;
 }
 
+.fixtures-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.competition-section {
+  width: 100%;
+}
+
+.competition-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.competition-badge {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.competition-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e0f2f1;
+  margin: 0;
+}
+
 .fixtures-list {
   display: flex;
   flex-direction: column;

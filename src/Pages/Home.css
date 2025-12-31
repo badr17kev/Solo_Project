@@ -28,6 +28,67 @@
   font-size: 14px;
   color: #90a4ae;
   font-weight: 400;
+  margin-bottom: 25px;
+}
+
+/* League Selector */
+.league-selector {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.league-btn {
+  background: #1a1a1a;
+  border: 2px solid #37474f;
+  color: #e0f2f1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.league-flag {
+  font-size: 18px;
+}
+
+.league-name {
+  display: none;
+}
+
+.league-btn:hover {
+  border-color: #00e5ff;
+  background: #263238;
+}
+
+.league-btn.active {
+  background: #00e5ff;
+  border-color: #00e5ff;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .league-selector {
+    gap: 8px;
+  }
+
+  .league-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .league-name {
+    display: inline;
+  }
 }
 
 /* Main Content */

@@ -61,30 +61,62 @@ export default function Fixtures({id}){
         }
     };
 
+    const getCompetitionBadge = (competition) => {
+        const badges = {
+            'PL': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+            'LA_LIGA': '🇪🇸',
+            'BL1': '🇩🇪',
+            'SA': '🇮🇹',
+            'FL1': '🇫🇷',
+            'CL': '🏆',
+            'EC': '🏆'
+        };
+        return badges[competition?.code] || '⚽';
+    };
+
+    const groupedMatches = {};
+    matches.forEach(match => {
+        const compCode = match.competition?.code || 'OTHER';
+        if (!groupedMatches[compCode]) {
+            groupedMatches[compCode] = { competition: match.competition, matches: [] };
+        }
+        groupedMatches[compCode].matches.push(match);
+    });
+
     return(
         <div className="fixtures-container">
             <h3>Upcoming Fixtures</h3>
             {loading ? (
                 <div className="loading-text">Loading fixtures...</div>
             ) : matches.length > 0 ? (
-                <div className="fixtures-list">
-                    {matches.map((match)=>(
-                        <div className="fixture-row" key={match.id}>
-                            <div className="team home">
-                                {match.homeTeam?.crest && (
-                                    <img src={match.homeTeam.crest} alt={match.homeTeam.name} />
-                                )}
-                                <span className="team-name">{match.homeTeam?.shortName}</span>
+                <div className="fixtures-sections">
+                    {Object.entries(groupedMatches).map(([compCode, data]) => (
+                        <div key={compCode} className="competition-section">
+                            <div className="competition-header">
+                                <span className="competition-badge">{getCompetitionBadge(data.competition)}</span>
+                                <h4 className="competition-name">{data.competition?.name || 'Other'}</h4>
                             </div>
-                            <div className="fixture-center">
-                                <div className="fixture-time">{getTimeOnly(match.utcDate)}</div>
-                                <div className="fixture-date">{getDateLabel(match.utcDate)}</div>
-                            </div>
-                            <div className="team away">
-                                <span className="team-name">{match.awayTeam?.shortName}</span>
-                                {match.awayTeam?.crest && (
-                                    <img src={match.awayTeam.crest} alt={match.awayTeam.name} />
-                                )}
+                            <div className="fixtures-list">
+                                {data.matches.map((match)=>(
+                                    <div className="fixture-row" key={match.id}>
+                                        <div className="team home">
+                                            {match.homeTeam?.crest && (
+                                                <img src={match.homeTeam.crest} alt={match.homeTeam.name} />
+                                            )}
+                                            <span className="team-name">{match.homeTeam?.shortName}</span>
+                                        </div>
+                                        <div className="fixture-center">
+                                            <div className="fixture-time">{getTimeOnly(match.utcDate)}</div>
+                                            <div className="fixture-date">{getDateLabel(match.utcDate)}</div>
+                                        </div>
+                                        <div className="team away">
+                                            <span className="team-name">{match.awayTeam?.shortName}</span>
+                                            {match.awayTeam?.crest && (
+                                                <img src={match.awayTeam.crest} alt={match.awayTeam.name} />
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     ))}
