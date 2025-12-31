@@ -4,6 +4,7 @@ import "./TeamDetails.css"
 import Squad from "./details/Squad";
 import Fixtures from "./details/fixtures";
 import Stats from "./details/Stats";
+import { API_KEY } from "../config/api";
 
 export default function TeamDetails(){
 
@@ -17,7 +18,7 @@ export default function TeamDetails(){
     useEffect(()=>{
         fetch(`/v4/teams/${id}`,{
             headers:{
-                "X-Auth-Token":"77b7ceba98ba4b5f88fe99e7356ed6cd"
+                "X-Auth-Token": API_KEY
             }
             })
             .then(res=>res.json())

@@ -29,6 +29,12 @@
   margin-bottom: 15px;
 }
 
+.competition-emblem {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
 .competition-badge {
   font-size: 24px;
   display: flex;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import "./TeamsPl.css"
 import { Link } from "react-router-dom";
+import { API_KEY } from "../config/api";
 
 export default function Teams(){
 
@@ -9,7 +10,7 @@ export default function Teams(){
 
         fetch("/v4/competitions/PL/teams",{
                 headers:{
-                    "X-Auth-Token":"77b7ceba98ba4b5f88fe99e7356ed6cd"
+                    "X-Auth-Token": API_KEY
                 }
         })
             .then(res=>res.json())

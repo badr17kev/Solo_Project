@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./Stats.css";
+import { API_KEY } from "../../config/api";
 
 export default function Stats({ team, squad = [] }) {
   const [topScorers, setTopScorers] = useState([]);
@@ -10,7 +11,7 @@ export default function Stats({ team, squad = [] }) {
     
     setLoading(true);
     fetch(`/v4/teams/${team.id}/matches`, {
-      headers: { "X-Auth-Token": "77b7ceba98ba4b5f88fe99e7356ed6cd" }
+      headers: { "X-Auth-Token": API_KEY }
     })
       .then(res => res.json())
       .then(data => {

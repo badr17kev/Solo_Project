@@ -1,76 +1,50 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import { setSelectedLeague } from "../store/leagueSlice";
+import { loadCompetition } from "../store/competitionsSlice";
+import { fetchTeamsAndMatches } from "../store/teamsSlice";
+import { formatDate, getTimeOnly, getDateLabel } from "../utils/date";
 
 export default function Home() {
-  const [teams, setTeams] = useState([]);
-  const [matches, setMatches] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedLeague, setSelectedLeague] = useState("PL");
-  const API_KEY = "77b7ceba98ba4b5f88fe99e7356ed6cd";
+  const dispatch = useDispatch();
+  const selectedLeague = useSelector((state) => state.league.selectedLeague);
+  const competitions = useSelector((state) => state.competitions.entities);
+  const teams = useSelector((state) => state.teams.byLeague[selectedLeague] || []);
+  const matches = useSelector((state) => state.teams.matchesByLeague[selectedLeague] || []);
+  const teamsStatus = useSelector((state) => state.teams.status);
+  const compsLoading = useSelector((state) => state.competitions.loading);
+  const loading = teamsStatus === 'loading' || compsLoading === true;
 
   const leagues = [
-    { code: "PL", name: "Premier League", country: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
-    { code: "LA_LIGA", name: "La Liga", country: "Spain", flag: "🇪🇸" },
-    { code: "BL1", name: "Bundesliga", country: "Germany", flag: "🇩🇪" },
-    { code: "SA", name: "Serie A", country: "Italy", flag: "🇮🇹" },
-    { code: "FL1", name: "Ligue 1", country: "France", flag: "🇫🇷" }
+    { code: "PL", name: "Premier League", country: "England" },
+    { code: "LA_LIGA", name: "La Liga", country: "Spain" },
+    { code: "BL1", name: "Bundesliga", country: "Germany" },
+    { code: "SA", name: "Serie A", country: "Italy" },
+    { code: "FL1", name: "Ligue 1", country: "France" }
   ];
 
+  // Fetch competition data once on mount (simple and clear)
   useEffect(() => {
-    setLoading(true);
-    Promise.all([
-      fetch(`/v4/competitions/${selectedLeague}/teams`, {
-        headers: { "X-Auth-Token": API_KEY }
-      }).then(res => res.json()),
-      
-      fetch(`/v4/competitions/${selectedLeague}/matches?status=SCHEDULED`, {
-        headers: { "X-Auth-Token": API_KEY }
-      }).then(res => res.json())
-    ])
-      .then(([teamsData, matchesData]) => {
-        setTeams(teamsData.teams || []);
-        const nextMatches = matchesData.matches ? matchesData.matches.slice(0, 10) : [];
-        setMatches(nextMatches);
-      })
-      .catch(error => console.error("Error fetching data:", error))
-      .finally(() => setLoading(false));
-  }, [selectedLeague]);
+    leagues.forEach((league) => dispatch(loadCompetition(league.code)));
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (selectedLeague) {
+      dispatch(fetchTeamsAndMatches(selectedLeague));
+      // If we don't have competition data yet, load it
+      if (!competitions[selectedLeague]) {
+        dispatch(loadCompetition(selectedLeague));
+      }
+    }
+  }, [dispatch, selectedLeague, competitions]);
 
   const currentLeague = leagues.find(l => l.code === selectedLeague);
+  const currentCompetition = competitions[selectedLeague];
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  // Simple date helpers are imported from `src/utils/date.js` (formatDate, getTimeOnly, getDateLabel)
 
-  const getTimeOnly = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-  };
-
-  const getDateLabel = (dateString) => {
-    const date = new Date(dateString);
-    const today = new Date();
-    if (date.toDateString() === today.toDateString()) {
-      return 'Today';
-    } else {
-      return date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric'
-      });
-    }
-  };
 
   return (
     <div className="home-container">
@@ -82,16 +56,23 @@ export default function Home() {
           
           {/* League Selector */}
           <div className="league-selector">
-            {leagues.map(league => (
-              <button
-                key={league.code}
-                className={`league-btn ${selectedLeague === league.code ? 'active' : ''}`}
-                onClick={() => setSelectedLeague(league.code)}
-              >
-                <span className="league-flag">{league.flag}</span>
-                <span className="league-name">{league.name}</span>
-              </button>
-            ))}
+            {leagues.map(league => {
+              const comp = competitions[league.code];
+              return (
+                <button
+                  key={league.code}
+                  className={`league-btn ${selectedLeague === league.code ? 'active' : ''}`}
+                  onClick={() => dispatch(setSelectedLeague(league.code))}
+                  title={league.name}
+                >
+                  {comp?.emblem ? (
+                    <img src={comp.emblem} alt={league.name} className="league-logo" />
+                  ) : (
+                    <span className="league-name">{league.name}</span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
@@ -100,7 +81,12 @@ export default function Home() {
       <main className="main-content">
         {/* Next Matchday Section */}
         <section className="section">
-          <h2 className="section-title">{currentLeague?.flag} {currentLeague?.name} - Upcoming Matches</h2>
+          <div className="section-header">
+            {currentCompetition?.emblem && (
+              <img src={currentCompetition.emblem} alt={currentLeague?.name} className="section-logo" />
+            )}
+            <h2 className="section-title">{currentLeague?.name} - Upcoming Matches</h2>
+          </div>
 
           {loading ? (
             <div className="loading">Loading matches...</div>
@@ -132,7 +118,12 @@ export default function Home() {
 
         {/* Teams Section */}
         <section className="section">
-          <h2 className="section-title">{currentLeague?.flag} {currentLeague?.name} - All Teams</h2>
+          <div className="section-header">
+            {currentCompetition?.emblem && (
+              <img src={currentCompetition.emblem} alt={currentLeague?.name} className="section-logo" />
+            )}
+            <h2 className="section-title">{currentLeague?.name} - All Teams</h2>
+          </div>
 
           {loading ? (
             <div className="loading">Loading teams...</div>
