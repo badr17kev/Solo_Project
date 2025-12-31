@@ -39,6 +39,28 @@ export default function Home() {
     });
   };
 
+  const getTimeOnly = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+  };
+
+  const getDateLabel = (dateString) => {
+    const date = new Date(dateString);
+    const today = new Date();
+    if (date.toDateString() === today.toDateString()) {
+      return 'Today';
+    } else {
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+  };
+
   return (
     <div className="home-container">
       {/* Header */}
@@ -61,15 +83,15 @@ export default function Home() {
             <div className="matches-list">
               {matches.map((match, idx) => (
                 <div key={idx} className="match-item">
-                  <div className="match-date-time">
-                    <div className="match-date">{formatDate(match.utcDate)}</div>
-                  </div>
                   <div className="match-teams">
                     <div className="team-info home">
                       <img src={match.homeTeam?.crest} alt={match.homeTeam?.name} className="team-logo-small" />
                       <span className="team-name-short">{match.homeTeam?.tinyName || match.homeTeam?.shortName}</span>
                     </div>
-                    <div className="match-vs">VS</div>
+                    <div className="match-center">
+                      <div className="match-time">{getTimeOnly(match.utcDate)}</div>
+                      <div className="match-date">{getDateLabel(match.utcDate)}</div>
+                    </div>
                     <div className="team-info away">
                       <span className="team-name-short">{match.awayTeam?.tinyName || match.awayTeam?.shortName}</span>
                       <img src={match.awayTeam?.crest} alt={match.awayTeam?.name} className="team-logo-small" />

@@ -1,39 +1,87 @@
+import { useState, useEffect } from "react";
 import "./Stats.css";
 
 export default function Stats({ team, squad = [] }) {
-  // Mock top scorers/assisters based on squad (in real app, would come from match data)
-  const topPlayers = [
-    { name: "Top Scorer", position: "Forward", goals: 12, assists: 3, icon: "⚽" },
-    { name: "Top Assister", position: "Midfielder", goals: 4, assists: 8, icon: "🎯" },
-  ];
+  const [topScorers, setTopScorers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!team.id) return;
+    
+    setLoading(true);
+    fetch(`/v4/teams/${team.id}/matches`, {
+      headers: { "X-Auth-Token": "77b7ceba98ba4b5f88fe99e7356ed6cd" }
+    })
+      .then(res => res.json())
+      .then(data => {
+        // Extract player stats from matches
+        const playerStats = {};
+        if (data.matches) {
+          data.matches.forEach(match => {
+            // Try to get player stats from match events
+            if (match.goals) {
+              match.goals.forEach(goal => {
+                const playerName = goal.scorer?.name || "Unknown";
+                if (!playerStats[playerName]) {
+                  playerStats[playerName] = { goals: 0, assists: 0 };
+                }
+                playerStats[playerName].goals++;
+              });
+            }
+          });
+        }
+        
+        // Convert to array and sort
+        const sorted = Object.entries(playerStats)
+          .map(([name, stats]) => ({ name, ...stats }))
+          .sort((a, b) => b.goals - a.goals)
+          .slice(0, 2);
+
+        // Use defaults if no data
+        setTopScorers(sorted.length > 0 ? sorted : [
+          { name: "Top Scorer", goals: 0, assists: 0, icon: "⚽" },
+          { name: "Top Assister", goals: 0, assists: 0, icon: "🎯" }
+        ]);
+      })
+      .catch(err => {
+        console.error("Error loading top scorers:", err);
+        setTopScorers([
+          { name: "Top Scorer", goals: 0, assists: 0, icon: "⚽" },
+          { name: "Top Assister", goals: 0, assists: 0, icon: "🎯" }
+        ]);
+      })
+      .finally(() => setLoading(false));
+  }, [team.id]);
 
   return (
     <div className="stats-container">
       {/* Top Players Section */}
       <div className="top-players-section">
         <h3>Top Players</h3>
-        <div className="top-players-grid">
-          {topPlayers.map((player, idx) => (
-            <div className="top-player-card" key={idx}>
-              <div className="player-rank">{idx + 1}</div>
-              <div className="player-icon">{player.icon}</div>
-              <div className="player-info">
-                <div className="player-name">{player.name}</div>
-                <div className="player-pos">{player.position}</div>
-              </div>
-              <div className="player-stats">
-                <div className="stat">
-                  <span className="stat-icon">⚽</span>
-                  <span className="stat-value">{player.goals}</span>
+        {loading ? (
+          <div className="loading-text">Loading player stats...</div>
+        ) : topScorers.length > 0 ? (
+          <div className="top-players-grid">
+            {topScorers.map((player, idx) => (
+              <div className="top-player-card" key={idx}>
+                <div className="player-rank">{idx + 1}</div>
+                <div className="player-icon">⚽</div>
+                <div className="player-info">
+                  <div className="player-name">{player.name}</div>
+                  <div className="player-pos">Forward</div>
                 </div>
-                <div className="stat">
-                  <span className="stat-icon">🎯</span>
-                  <span className="stat-value">{player.assists}</span>
+                <div className="player-stats">
+                  <div className="stat">
+                    <span className="stat-icon">⚽</span>
+                    <span className="stat-value">{player.goals || 0}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="no-data">No player stats available</div>
+        )}
       </div>
 
       <div className="stats-section">
@@ -59,19 +107,19 @@ export default function Stats({ team, squad = [] }) {
       </div>
 
       <div className="info-section">
-        <h3>About {team.name}</h3>
+        <h3>About {team?.name || "Team"}</h3>
         <div className="team-about">
           <div className="about-item">
             <label>Official Website</label>
-            <value>{team.website ? <a href={team.website} target="_blank" rel="noreferrer">Visit</a> : "—"}</value>
+            <value>{team?.website ? <a href={team.website} target="_blank" rel="noreferrer">Visit</a> : "—"}</value>
           </div>
           <div className="about-item">
             <label>Email</label>
-            <value>{team.email || "—"}</value>
+            <value>{team?.email || "—"}</value>
           </div>
           <div className="about-item">
             <label>Phone</label>
-            <value>{team.phone || "—"}</value>
+            <value>{team?.phone || "—"}</value>
           </div>
         </div>
       </div>

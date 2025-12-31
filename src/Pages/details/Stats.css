@@ -8,6 +8,13 @@
   margin-bottom: 30px;
 }
 
+.loading-text {
+  text-align: center;
+  padding: 20px;
+  color: #90a4ae;
+  font-size: 14px;
+}
+
 .stats-section h3,
 .info-section h3,
 .top-players-section h3 {

@@ -1,50 +1,51 @@
-import { useState } from "react";
 import "./Squad.css"
 
 export default function Squad({ squad }) {
-  const [selectedPosition, setSelectedPosition] = useState("all");
+  // Group players by position
+  const groupPlayersByPosition = (players) => {
+    const groups = {
+      'Goalkeeper': [],
+      'Defender': [],
+      'Midfielder': [],
+      'Attacker': []
+    };
 
-  // Get unique positions
-  const positions = ["all", ...new Set(squad.map(p => p.position).filter(p => p))];
+    players.forEach(player => {
+      const pos = player.position || '';
+      if (pos.includes('Goalkeeper')) {
+        groups['Goalkeeper'].push(player);
+      } else if (pos.includes('Defender') || pos === 'Left-Back' || pos === 'Right-Back') {
+        groups['Defender'].push(player);
+      } else if (pos.includes('Midfielder')) {
+        groups['Midfielder'].push(player);
+      } else if (pos.includes('Forward') || pos.includes('Attacker')) {
+        groups['Attacker'].push(player);
+      }
+    });
 
-  // Filter squad by position
-  const filteredSquad = selectedPosition === "all" 
-    ? squad 
-    : squad.filter(player => player.position === selectedPosition);
+    return groups;
+  };
+
+  const positionGroups = groupPlayersByPosition(squad);
 
   return (
     <div className="squad">
-      <div className="squad-header">
-        <h3 className="sectionTitle">Squad</h3>
-        <div className="filter-group">
-          <label htmlFor="position-filter">Filter by Position:</label>
-          <select 
-            id="position-filter"
-            className="position-filter"
-            value={selectedPosition}
-            onChange={(e) => setSelectedPosition(e.target.value)}
-          >
-            {positions.map(pos => (
-              <option key={pos} value={pos}>
-                {pos === "all" ? "All Positions" : pos}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="squadGrid">
-        {filteredSquad.map((player) => (
-          <div className="playerCard" key={player.id}>
-            <p className="playerName">{player.name}</p>
-            <p className="playerMeta">{player.position || "—"}</p>
-            <p className="playerMeta">{player.nationality || ""}</p>
+      {Object.entries(positionGroups).map(([position, players]) => (
+        players.length > 0 && (
+          <div key={position} className="position-group">
+            <h3 className="position-title">{position}s</h3>
+            <div className="squadGrid">
+              {players.map((player) => (
+                <div className="playerCard" key={player.id}>
+                  <p className="playerName">{player.name}</p>
+                  <p className="playerMeta">{player.position || "—"}</p>
+                  <p className="playerMeta">{player.nationality || ""}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
-      {filteredSquad.length === 0 && (
-        <div className="no-players">No players found for this position</div>
-      )}
+        )
+      ))}
     </div>
   );
 }

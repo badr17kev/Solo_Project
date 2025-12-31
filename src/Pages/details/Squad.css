@@ -2,63 +2,23 @@
   width: 100%;
 }
 
-.squad-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
+.position-group {
+  margin-bottom: 40px;
 }
 
-.sectionTitle{
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
+.position-title {
+  font-size: 18px;
+  font-weight: 700;
   color: #e0f2f1;
-}
-
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.filter-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #b0bec5;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.position-filter {
-  background: #263238;
-  color: #e0f2f1;
-  border: 1px solid #37474f;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.position-filter:hover {
-  border-color: #00e5ff;
-  background: #2c3e50;
-}
-
-.position-filter:focus {
-  outline: none;
-  border-color: #00e5ff;
-  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #00e5ff;
+  display: inline-block;
 }
 
 .squadGrid{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 15px;
 }
 
@@ -66,11 +26,6 @@
   .squadGrid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px){
-  .squad-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
   .squadGrid{ grid-template-columns: 1fr; }
 }
 

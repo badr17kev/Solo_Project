@@ -26,7 +26,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
@@ -35,23 +35,6 @@
   background: #2c3e50;
   border-color: #00e5ff;
   box-shadow: 0 4px 16px rgba(0, 229, 255, 0.2);
-}
-
-.fixture-date {
-  font-size: 12px;
-  color: #90a4ae;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  min-width: 140px;
-}
-
-.fixture-teams {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 1;
-  justify-content: space-between;
 }
 
 .team {
@@ -67,25 +50,40 @@
 }
 
 .team img {
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   object-fit: contain;
 }
 
 .team-name {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #e0f2f1;
   text-align: center;
   line-height: 1.2;
 }
 
-.vs {
-  font-size: 11px;
-  color: #90a4ae;
-  font-weight: 700;
-  min-width: 30px;
+.fixture-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
   text-align: center;
+}
+
+.fixture-time {
+  font-size: 24px;
+  font-weight: 800;
+  color: #00e5ff;
+}
+
+.fixture-date {
+  font-size: 12px;
+  color: #90a4ae;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .loading-text,

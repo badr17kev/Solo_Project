@@ -34,6 +34,33 @@ export default function Fixtures({id}){
         });
     };
 
+    const getTimeOnly = (dateString) => {
+        const date = new Date(dateString);
+        return date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        });
+    };
+
+    const getDateLabel = (dateString) => {
+        const date = new Date(dateString);
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        if (date.toDateString() === today.toDateString()) {
+            return 'Today';
+        } else if (date.toDateString() === tomorrow.toDateString()) {
+            return 'Tomorrow';
+        } else {
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+    };
+
     return(
         <div className="fixtures-container">
             <h3>Upcoming Fixtures</h3>
@@ -43,23 +70,21 @@ export default function Fixtures({id}){
                 <div className="fixtures-list">
                     {matches.map((match)=>(
                         <div className="fixture-row" key={match.id}>
-                            <div className="fixture-date">
-                                {formatDate(match.utcDate)}
+                            <div className="team home">
+                                {match.homeTeam?.crest && (
+                                    <img src={match.homeTeam.crest} alt={match.homeTeam.name} />
+                                )}
+                                <span className="team-name">{match.homeTeam?.shortName}</span>
                             </div>
-                            <div className="fixture-teams">
-                                <div className="team home">
-                                    <span className="team-name">{match.homeTeam?.name}</span>
-                                    {match.homeTeam?.crest && (
-                                        <img src={match.homeTeam.crest} alt={match.homeTeam.name} />
-                                    )}
-                                </div>
-                                <div className="vs">VS</div>
-                                <div className="team away">
-                                    {match.awayTeam?.crest && (
-                                        <img src={match.awayTeam.crest} alt={match.awayTeam.name} />
-                                    )}
-                                    <span className="team-name">{match.awayTeam?.name}</span>
-                                </div>
+                            <div className="fixture-center">
+                                <div className="fixture-time">{getTimeOnly(match.utcDate)}</div>
+                                <div className="fixture-date">{getDateLabel(match.utcDate)}</div>
+                            </div>
+                            <div className="team away">
+                                <span className="team-name">{match.awayTeam?.shortName}</span>
+                                {match.awayTeam?.crest && (
+                                    <img src={match.awayTeam.crest} alt={match.awayTeam.name} />
+                                )}
                             </div>
                         </div>
                     ))}

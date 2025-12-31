@@ -35,11 +35,11 @@ export default function TeamDetails(){
             <div className="container">
                     <div className="top">
                         <div className="card">
-                            <img src={details.crest} alt={details.name}/>
-                            <h3>{details.shortName}</h3>
+                            {details.crest && <img src={details.crest} alt={details.name}/>}
+                            <h3>{details.shortName || "Team"}</h3>
                         </div>
                         <div className="overView">
-                            <h2>{details.name}</h2>
+                            <h2>{details.name || "Team Details"}</h2>
                             <div className="team-info-grid">
                                 <div className="info-item">
                                     <span className="label">Founded</span>
