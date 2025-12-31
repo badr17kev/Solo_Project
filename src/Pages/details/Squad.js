@@ -11,14 +11,40 @@ export default function Squad({ squad }) {
     };
 
     players.forEach(player => {
-      const pos = player.position || '';
-      if (pos.includes('Goalkeeper')) {
+      const pos = (player.position || '').toLowerCase();
+      
+      // Goalkeeper
+      if (pos.includes('goalkeeper')) {
         groups['Goalkeeper'].push(player);
-      } else if (pos.includes('Defender') || pos === 'Left-Back' || pos === 'Right-Back') {
+      }
+      // Defender - includes CB, RB, LB, RWB, LWB, Centre-Back, Left-Back, Right-Back, Wing-Back, etc.
+      else if (
+        pos.includes('defender') || 
+        pos.includes('back') || 
+        pos.includes('centre-back') ||
+        pos.includes('center-back') ||
+        pos === 'rb' || pos === 'lb' || pos === 'cb' || 
+        pos === 'rwb' || pos === 'lwb' || pos === 'rcb' || pos === 'lcb'
+      ) {
         groups['Defender'].push(player);
-      } else if (pos.includes('Midfielder')) {
+      }
+      // Midfielder - includes CM, CAM, CDM, RM, LM, Centre-Midfield, etc.
+      else if (
+        pos.includes('midfielder') || 
+        pos.includes('midfield') ||
+        pos === 'cm' || pos === 'cam' || pos === 'cdm' || 
+        pos === 'rm' || pos === 'lm' || pos === 'ram' || pos === 'lam'
+      ) {
         groups['Midfielder'].push(player);
-      } else if (pos.includes('Forward') || pos.includes('Attacker')) {
+      }
+      // Attacker - includes ST, CF, FW, RW, LW, Wing, Forward, Centre-Forward, etc.
+      else if (
+        pos.includes('forward') || 
+        pos.includes('attacker') ||
+        pos.includes('wing') ||
+        pos === 'st' || pos === 'cf' || pos === 'fw' || 
+        pos === 'rw' || pos === 'lw' || pos === 'rwa' || pos === 'lwa'
+      ) {
         groups['Attacker'].push(player);
       }
     });
